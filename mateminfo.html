@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIMUR HUB • Matematika va Informatika (5–11 sinflar)</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-card, #certificate-card * {
+                visibility: visible;
+            }
+            #certificate-card {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <!-- Yuqori qism: Fanlar, Til, Yaratuvchi va Brend -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brend va Yaratuvchi -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-amber-400 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow">
+                        TH
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold tracking-tight text-base sm:text-lg text-white">TIMUR HUB</span>
+                            <span id="header-badge" class="hidden md:inline-block text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                                5–11 sinflar • Har varaqda 30 savol • 4 til
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-300 flex flex-wrap items-center gap-1.5">
+                            <span id="creator-label" class="text-slate-400">Yaratuvchi:</span>
+                            <strong class="text-amber-300">Otarbaev Timur</strong>
+                            <span class="text-slate-600">•</span>
+                            <a href="https://instagram.com/Otarbaev.100k" target="_blank" rel="noopener noreferrer"
+                               class="text-pink-400 hover:text-pink-300 font-semibold underline underline-offset-2">
+                                Instagram: @Otarbaev.100k
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fan tanlash tugmalari -->
+            <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700">
+                <button id="subj-math-btn" onclick="setSubject('math')"
+                    class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow transition cursor-pointer">
+                    📐 Matematika
+                </button>
+                <button id="subj-cs-btn" onclick="setSubject('cs')"
+                    class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    💻 Informatika
+                </button>
+            </div>
+
+            <!-- Til tanlash tugmalari -->
+            <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl border border-slate-700">
+                <button data-lang="uz" onclick="setLanguage('uz')" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 cursor-pointer">O'Z</button>
+                <button data-lang="kaa" onclick="setLanguage('kaa')" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white cursor-pointer">QQ</button>
+                <button data-lang="ru" onclick="setLanguage('ru')" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white cursor-pointer">RU</button>
+                <button data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white cursor-pointer">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sinf va Varaq boshqaruv paneli -->
+    <div class="bg-white border-b border-slate-200 sticky top-[68px] sm:top-[64px] z-20 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- Sinf tugmalari (5..11) -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+                <span id="grade-panel-label" class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Sinf:</span>
+                <div id="grade-buttons" class="flex items-center gap-1.5"></div>
+            </div>
+
+            <!-- Varaq tugmalari (1..3) va Jonli statistika -->
+            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+                <div id="page-buttons" class="flex items-center gap-1.5"></div>
+
+                <div class="flex items-center gap-3 bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm">
+                    <div>
+                        <span id="stat-score-label" class="text-slate-400">To'g'ri:</span>
+                        <span id="stat-score" class="font-extrabold text-emerald-400 ml-1">0 / 30 (0%)</span>
+                    </div>
+                    <span class="text-slate-700">|</span>
+                    <div>
+                        <span id="stat-progress-label" class="text-slate-400">Bajarildi:</span>
+                        <span id="stat-progress" class="font-bold text-indigo-400 ml-1">0%</span>
+                    </div>
+                    <button id="cert-open-btn" onclick="openCertificateModal()"
+                        class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition cursor-pointer shadow">
+                        🏅 Sertifikat
+                    </button>
+                    <button onclick="resetCurrentPage()" id="reset-page-btn"
+                        class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-200 text-xs font-semibold transition cursor-pointer">
+                        Tozalash
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress chizig'i -->
+        <div class="max-w-7xl mx-auto px-4 pb-2.5">
+            <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                <span id="bar-label">Varaq bajarilish darajasi</span>
+                <span id="bar-percent" class="font-bold text-indigo-600">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 transition-all duration-300 w-0"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asosiy kontent -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
+        <!-- Mavzu banneri -->
+        <section class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div id="topic-kicker" class="text-xs font-bold uppercase tracking-widest text-indigo-200 mb-1">
+                        5-sinf • Matematika • 1-varaq (30 savol)
+                    </div>
+                    <h1 id="topic-title" class="text-xl sm:text-2xl font-extrabold">
+                        Natural sonlar, amallar tartibi va sodda masalalar
+                    </h1>
+                    <p id="topic-desc" class="text-sm text-indigo-100 mt-1 max-w-3xl">
+                        Har bir savol uchun 4 ta javob variantidan birini tanlang. Natija 85% va undan yuqori bo'lsa, maxsus Sertifikat ochiladi!
+                    </p>
+                </div>
+                <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-xl px-4 py-3 text-xs shrink-0">
+                    <div class="font-bold text-amber-300">🏅 85%+ Sertifikat Qoidasi</div>
+                    <div id="cert-rule-mini" class="text-indigo-100 mt-0.5">30 savoldan kamida 26 tasini to'g'ri toping</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 30 ta savol ro'yxati -->
+        <section id="questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+        <!-- Varaqlar o'rtasida navigatsiya -->
+        <section class="mt-8 bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs">
+            <button id="prev-page-btn" onclick="goToPrevPage()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+                ← Oldingi varaq
+            </button>
+            <div id="page-indicator-text" class="text-sm font-semibold text-slate-600">
+                Varaq 1 / 3
+            </div>
+            <button id="next-page-btn" onclick="goToNextPage()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shadow-sm">
+                Keyingi varaq →
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-10">
+        <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div>
+                <strong class="text-white">TIMUR HUB</strong> — Yaratuvchi: <strong class="text-amber-300">Otarbaev Timur</strong>
+            </div>
+            <div>
+                Instagram: <a href="https://instagram.com/Otarbaev.100k" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:text-pink-300 font-bold">@Otarbaev.100k</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sertifikat oynasi (85%+ natija uchun) -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white text-slate-900 max-w-2xl w-full rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                    <span>🏅</span>
+                    <span id="cert-modal-title">Tabriklaymiz! Sertifikat (85%+)</span>
+                </div>
+                <button onclick="closeCertificateModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2 cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="cert-student-name" type="text" oninput="updateCertificatePreview()"
+                        placeholder="Ism va familiyangizni kiriting..."
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <button onclick="window.print()" id="cert-print-btn"
+                        class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer">
+                        🖨️ Chop etish / PDF
+                    </button>
+                </div>
+
+                <!-- Sertifikat kartasi -->
+                <div id="certificate-card" class="rounded-2xl border-4 border-amber-400 bg-gradient-to-br from-amber-50 via-white to-indigo-50 p-6 sm:p-8 text-center relative">
+                    <div class="text-xs font-extrabold uppercase tracking-widest text-amber-600 mb-1">
+                        TIMUR HUB • Otarbaev.100k
+                    </div>
+                    <h3 id="cert-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                        MUVAFFAQIYAT SERTIFIKATI
+                    </h3>
+                    <p id="cert-awarded-to" class="text-xs sm:text-sm text-slate-500 mt-3">
+                        Ushbu sertifikat berildi:
+                    </p>
+                    <div id="cert-name-display" class="text-xl sm:text-2xl font-extrabold text-indigo-700 border-b-2 border-amber-300 inline-block px-6 pb-1 mt-1">
+                        Iqtidorli O'quvchi
+                    </div>
+                    <p id="cert-body-text" class="text-sm text-slate-700 max-w-lg mx-auto mt-4 leading-relaxed"></p>
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span id="cert-score-badge" class="font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full"></span>
+                        <span>Yaratuvchi: <strong>Otarbaev Timur</strong> (@Otarbaev.100k)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xabarnoma (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-semibold fade-in">
+        <span id="toast-icon">ℹ️</span>
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        const QUESTIONS_PER_PAGE = 30;
+        const GRADES = [5, 6, 7, 8, 9, 10, 11];
+        const PAGES = [1, 2, 3];
+
+        const state = {
+            subject: 'math', // 'math' | 'cs'
+            lang: 'uz',      // 'uz' | 'kaa' | 'ru' | 'en'
+            grade: 5,        // 5..11
+            page: 1,         // 1..3
+            studentName: '',
+            certShownForSheet: {},
+            answers: {}      // kalit: `${subject}_${grade}_${page}_${qIndex}` -> { selected, isCorrect }
+        };
+
+        const uiText = {
+            uz: {
+                math: 'Matematika',
+                cs: 'Informatika',
+                creatorLabel: 'Yaratuvchi:',
+                gradePanelLabel: 'Sinf:',
+                gradeSuffix: '-sinf',
+                pageLabel: (p) => `${p}-varaq`,
+                pageIndicator: (p) => `Varaq ${p} / 3`,
+                prevPage: '← Oldingi varaq',
+                nextPage: 'Keyingi varaq →',
+                scoreLabel: "To'g'ri:",
+                progressLabel: 'Bajarildi:',
+                resetBtn: 'Tozalash',
+                resetToast: 'Varaq natijalari tozalandi.',
+                barLabel: 'Varaq bajarilish darajasi',
+                certBtn: '🏅 Sertifikat',
+                certModalTitle: 'Tabriklaymiz! Sertifikat (85%+)',
+                certNamePlaceholder: 'Ism va familiyangizni kiriting...',
+                certDefaultName: "Iqtidorli O'quvchi",
+                certPrintBtn: '🖨️ Chop etish / PDF',
+                certHeading: 'MUVAFFAQIYAT SERTIFIKATI',
+                certAwardedTo: 'Ushbu sertifikat berildi:',
+                certUnlockedToast: "Tabriklaymiz! 85%+ natija — Sertifikat ochildi!",
+                certRuleMini: "30 savoldan kamida 26 tasini to'g'ri toping",
+                certBody: (subjName, grade, page, pct, correct, total) =>
+                    `${grade}-sinf ${subjName} (${page}-varaq) bo'yicha test savollarining ${pct}% qismini (${correct}/${total} to'g'ri javob) muvaffaqiyatli bajarganligi uchun taqdim etiladi.`,
+                certScoreBadge: (correct, total, pct) => `Natija: ${correct}/${total} (${pct}%)`,
+                badge: '5–11 sinflar • Har varaqda 30 savol • 4 til',
+                topicKicker: (grade, subjName, page) => `${grade}-sinf • ${subjName} • ${page}-varaq (30 savol)`,
+                topicDesc: "Har bir savol uchun 4 ta javob variantidan birini tanlang. Natija 85% va undan yuqori bo'lsa, maxsus Sertifikat ochiladi!",
+                correctBadge: "To'g'ri javob!",
+                wrongBadge: "Xato javob!",
+                solutionPrefix: 'Yechim:',
+                qPrefix: 'Savol'
+            },
+            kaa: {
+                math: 'Matematika',
+                cs: 'Informatika',
+                creatorLabel: 'Dóretiwshi:',
+                gradePanelLabel: 'Klass:',
+                gradeSuffix: '-klass',
+                pageLabel: (p) => `${p}-bet`,
+                pageIndicator: (p) => `Bet ${p} / 3`,
+                prevPage: '← Aldıńǵı bet',
+                nextPage: 'Keyingi bet →',
+                scoreLabel: 'Durıs:',
+                progressLabel: 'Orınlandı:',
+                resetBtn: 'Tazalaw',
+                resetToast: 'Bet nátiyjeleri tazalandı.',
+                barLabel: 'Bettiń orınlanıw dárejesi',
+                certBtn: '🏅 Sertifikat',
+                certModalTitle: 'Qutlıqlaymız! Sertifikat (85%+)',
+                certNamePlaceholder: 'Atı hám familiyańızdı kiritiń...',
+                certDefaultName: 'Zerek Oqıwshı',
+                certPrintBtn: '🖨️ Basıp shıǵarıw / PDF',
+                certHeading: 'TABIS SERTIFIKATI',
+                certAwardedTo: 'Bul sertifikat tapsırıladı:',
+                certUnlockedToast: 'Qutlıqlaymız! 85%+ nátiyje — Sertifikat ashıldı!',
+                certRuleMini: '30 sorawdıń keminde 26-sın durıs tabıń',
+                certBody: (subjName, grade, page, pct, correct, total) =>
+                    `${grade}-klass ${subjName} (${page}-bet) boyınsha test sorawlarınıń ${pct}% bólimin (${correct}/${total} durıs juwap) tabıslı orınlaǵanı ushın beriledi.`,
+                certScoreBadge: (correct, total, pct) => `Nátiyje: ${correct}/${total} (${pct}%)`,
+                badge: '5–11 klaslar • Hár bette 30 soraw • 4 til',
+                topicKicker: (grade, subjName, page) => `${grade}-klass • ${subjName} • ${page}-bet (30 soraw)`,
+                topicDesc: 'Hár bir soraw ushın 4 juwap variantınan birewin tańlań. Nátiyje 85% hám odan joqarı bolsa, arnawlı Sertifikat ashıladı!',
+                correctBadge: 'Durıs juwap!',
+                wrongBadge: 'Qáte juwap!',
+                solutionPrefix: 'Sheshimi:',
+                qPrefix: 'Soraw'
+            },
+            ru: {
+                math: 'Математика',
+                cs: 'Информатика',
+                creatorLabel: 'Автор:',
+                gradePanelLabel: 'Класс:',
+                gradeSuffix: ' класс',
+                pageLabel: (p) => `Лист ${p}`,
+                pageIndicator: (p) => `Лист ${p} / 3`,
+                prevPage: '← Предыдущий лист',
+                nextPage: 'Следующий лист →',
+                scoreLabel: 'Верно:',
+                progressLabel: 'Выполнено:',
+                resetBtn: 'Сбросить',
+                resetToast: 'Результаты листа очищены.',
+                barLabel: 'Прогресс выполнения листа',
+                certBtn: '🏅 Сертификат',
+                certModalTitle: 'Поздравляем! Сертификат (85%+)',
+                certNamePlaceholder: 'Введите ваше имя и фамилию...',
+                certDefaultName: 'Отличник',
+                certPrintBtn: '🖨️ Печать / PDF',
+                certHeading: 'СЕРТИФИКАТ УСПЕХА',
+                certAwardedTo: 'Настоящий сертификат выдан:',
+                certUnlockedToast: 'Поздравляем! Результат 85%+ — Сертификат открыт!',
+                certRuleMini: 'Ответьте верно минимум на 26 из 30 вопросов',
+                certBody: (subjName, grade, page, pct, correct, total) =>
+                    `Подтверждает успешное выполнение ${pct}% заданий (${correct}/${total} верных ответов) по предмету «${subjName}», ${grade} класс, лист ${page}.`,
+                certScoreBadge: (correct, total, pct) => `Результат: ${correct}/${total} (${pct}%)`,
+                badge: '5–11 классы • 30 заданий на листе • 4 языка',
+                topicKicker: (grade, subjName, page) => `${grade} класс • ${subjName} • Лист ${page} (30 заданий)`,
+                topicDesc: 'Выберите один из 4 вариантов ответа для каждого задания. При результате от 85% открывается Сертификат!',
+                correctBadge: 'Верный ответ!',
+                wrongBadge: 'Неверный ответ!',
+                solutionPrefix: 'Решение:',
+                qPrefix: 'Задание'
+            },
+            en: {
+                math: 'Mathematics',
+                cs: 'Computer Science',
+                creatorLabel: 'Creator:',
+                gradePanelLabel: 'Grade:',
+                gradeSuffix: 'th Grade',
+                pageLabel: (p) => `Sheet ${p}`,
+                pageIndicator: (p) => `Sheet ${p} / 3`,
+                prevPage: '← Previous sheet',
+                nextPage: 'Next sheet →',
+                scoreLabel: 'Correct:',
+                progressLabel: 'Completed:',
+                resetBtn: 'Reset',
+                resetToast: 'Sheet progress cleared.',
+                barLabel: 'Sheet completion progress',
+                certBtn: '🏅 Certificate',
+                certModalTitle: 'Congratulations! Certificate (85%+)',
+                certNamePlaceholder: 'Enter your full name...',
+                certDefaultName: 'Achiever Student',
+                certPrintBtn: '🖨️ Print / PDF',
+                certHeading: 'CERTIFICATE OF ACHIEVEMENT',
+                certAwardedTo: 'This certificate is awarded to:',
+                certUnlockedToast: 'Congratulations! 85%+ score — Certificate unlocked!',
+                certRuleMini: 'Answer at least 26 out of 30 questions correctly',
+                certBody: (subjName, grade, page, pct, correct, total) =>
+                    `Awarded for scoring ${pct}% (${correct}/${total} correct answers) in ${subjName}, Grade ${grade}, Sheet ${page}.`,
+                certScoreBadge: (correct, total, pct) => `Score: ${correct}/${total} (${pct}%)`,
+                badge: 'Grades 5–11 • 30 Questions per Sheet • 4 Languages',
+                topicKicker: (grade, subjName, page) => `Grade ${grade} • ${subjName} • Sheet ${page} (30 questions)`,
+                topicDesc: 'Select one of 4 choices for each question. Scoring 85% or higher unlocks a Certificate!',
+                correctBadge: 'Correct answer!',
+                wrongBadge: 'Incorrect answer!',
+                solutionPrefix: 'Solution:',
+                qPrefix: 'Question'
+            }
+        };
+
+        const topicTitles = {
+            math: {
+                5: {
+                    1: {
+                        uz: "Natural sonlar, amallar tartibi va sodda masalalar",
+                        kaa: "Natural sanlar, ámeller tártibi hám ápiwayı máseleler",
+                        ru: "Натуральные числа, порядок действий и простые задачи",
+                        en: "Natural numbers, order of operations & word problems"
+                    },
+                    2: {
+                        uz: "Kasrlar, ulushlar, perimetr va yuza",
+                        kaa: "Bólshekler, úlesler, perimetr hám maydan",
+                        ru: "Дроби, доли, периметр и площадь",
+                        en: "Fractions, parts, perimeter & area"
+                    },
+                    3: {
+                        uz: "O'nli kasrlar, tenglamalar va harakat masalalari",
+                        kaa: "Onlıq bólshekler, teńlemeler hám háreket máseleleri",
+                        ru: "Десятичные дроби, уравнения и задачи на движение",
+                        en: "Decimals, equations & motion problems"
+                    }
+                },
+                6: {
+                    1: {
+                        uz: "Butun sonlar, modul va koordinatalar",
+                        kaa: "Pútin sanlar, modul hám koordinatalar",
+                        ru: "Целые числа, модуль и координаты",
+                        en: "Integers, absolute value & coordinates"
+                    },
+                    2: {
+                        uz: "Nisbat, proporsiya va foizlar",
+                        kaa: "Qatnas, proporciya hám procentler",
+                        ru: "Отношение, пропорция и проценты",
+                        en: "Ratios, proportions & percentages"
+                    },
+                    3: {
+                        uz: "Chiziqli ifodalar, tenglamalar va hajm",
+                        kaa: "Sızıqlıq ańlatpalar, teńlemeler hám kólem",
+                        ru: "Линейные выражения, уравнения и объём",
+                        en: "Linear expressions, equations & volume"
+                    }
+                },
+                7: {
+                    1: {
+                        uz: "Darajalar, ko'phadlar va qisqa ko'paytirish formulalari",
+                        kaa: "Dárejeler, kópmu̇sheler hám qısqa kópeytiw formulaları",
+                        ru: "Степени, многочлены и формулы сокращённого умножения",
+                        en: "Exponents, polynomials & special products"
+                    },
+                    2: {
+                        uz: "Chiziqli funksiyalar, grafiklar va tenglamalar sistemasi",
+                        kaa: "Sızıqlıq funkciyalar, grafikler hám teńlemeler sisteması",
+                        ru: "Линейные функции, графики и системы уравнений",
+                        en: "Linear functions, graphs & systems of equations"
+                    },
+                    3: {
+                        uz: "Uchburchaklar, burchaklar va parallel to'g'ri chiziqlar",
+                        kaa: "Úshmúyeshlikler, múyeshler hám parallel tuwrı sızıqlar",
+                        ru: "Triangles, angles & parallel lines",
+                        en: "Triangles, angles & parallel lines"
+                    }
+                },
+                8: {
+                    1: {
+                        uz: "Kvadrat ildizlar va irratsional sonlar",
+                        kaa: "Kvadrat túbirler hám irracional sanlar",
+                        ru: "Квадратные корни и иррациональные числа",
+                        en: "Square roots & irrational numbers"
+                    },
+                    2: {
+                        uz: "Kvadrat tenglamalar va Viyet teoremasi",
+                        kaa: "Kvadrat teńlemeler hám Viyet teoreması",
+                        ru: "Квадратные уравнения и теорема Виета",
+                        en: "Quadratic equations & Vieta's theorem"
+                    },
+                    3: {
+                        uz: "To'rtburchaklar, Pifagor teoremasi va yuzalar",
+                        kaa: "Tórtmúyeshlikler, Pifagor teoreması hám maydanlar",
+                        ru: "Четырёхугольники, теорема Пифагора и площади",
+                        en: "Quadrilaterals, Pythagorean theorem & areas"
+                    }
+                },
+                9: {
+                    1: {
+                        uz: "Arifmetik va geometrik progressiyalar",
+                        kaa: "Arifmetikalıq hám geometiyalıq progressiyalar",
+                        ru: "Арифметическая и геометрическая прогрессии",
+                        en: "Arithmetic & geometric progressions"
+                    },
+                    2: {
+                        uz: "Kvadrat funksiya, tengsizliklar va intervallar usuli",
+                        kaa: "Kvadrat funkciya, teńsizlikler hám intervallar usılı",
+                        ru: "Квадратичная функция, неравенства и метод интервалов",
+                        en: "Quadratic functions, inequalities & intervals"
+                    },
+                    3: {
+                        uz: "Trigonometriya asoslari va vektorlar",
+                        kaa: "Trigonometriya tiykarları hám vektorlar",
+                        ru: "Основы тригонометрии и векторы",
+                        en: "Trigonometry basics & vectors"
+                    }
+                },
+                10: {
+                    1: {
+                        uz: "Trigonometrik ayniyatlar va formulalar",
+                        kaa: "Trigonometriyalıq teńlikler hám formulalar",
+                        ru: "Тригонометрические тождества и формулы",
+                        en: "Trigonometric identities & formulas"
+                    },
+                    2: {
+                        uz: "Ko'rsatkichli va logarifmik funksiyalar",
+                        kaa: "Kórsetkishli hám logarifmlik funkciyalar",
+                        ru: "Показательные и логарифмические функции",
+                        en: "Exponential & logarithmic functions"
+                    },
+                    3: {
+                        uz: "Fazoviy geometriya: prizma, piramida va silindr",
+                        kaa: "Keńislik geometriyası: prizma, piramida hám cilindr",
+                        ru: "Стереометрия: призма, пирамида и цилиндр",
+                        en: "Solid geometry: prism, pyramid & cylinder"
+                    }
+                },
+                11: {
+                    1: {
+                        uz: "Hosila, urinma va funksiyani tekshirish",
+                        kaa: "Tuwındı, urinba hám funkciyanı izertlew",
+                        ru: "Производная, касательная и исследование функции",
+                        en: "Derivatives, tangents & function analysis"
+                    },
+                    2: {
+                        uz: "Integral, egri chiziqli trapetsiya va ehtimollik",
+                        kaa: "Integral, iyri sızıqlıq trapeciya hám itimallıq",
+                        ru: "Интеграл, криволинейная трапеция и вероятность",
+                        en: "Integrals, areas & probability"
+                    },
+                    3: {
+                        uz: "Kombinatorika, logarifmik tenglamalar va murakkab masalalar",
+                        kaa: "Kombinatorika, logarifmlik teńlemeler hám quramalı máseleler",
+                        ru: "Комбинаторика, логарифмические уравнения и задачи",
+                        en: "Combinatorics, logarithmic equations & problem solving"
+                    }
+                }
+            },
+            cs: {
+                5: {
+                    1: {
+                        uz: "Axborot turlari, kompyuter qurilmalari va klaviatura",
+                        kaa: "Málimleme túrleri, kompyuter qurılmaları hám klaviatura",
+                        ru: "Виды информации, устройства компьютера и клавиатура",
+                        en: "Types of information, computer hardware & keyboard"
+                    },
+                    2: {
+                        uz: "Fayllar, papkalar, kengaytmalar va xavfsizlik",
+                        kaa: "Fayllar, papkalar, keńeytpeler hám qáwipsizlik",
+                        ru: "Файлы, папки, расширения и безопасность",
+                        en: "Files, folders, extensions & safety"
+                    },
+                    3: {
+                        uz: "Algoritm tushunchasi, blok-sxemalar va mantiqiy qadamlar",
+                        kaa: "Algoritm túsinigi, blok-sxemalar hám logikalıq qádemler",
+                        ru: "Понятие алгоритма, блок-схемы и логические шаги",
+                        en: "Algorithms, flowcharts & logical steps"
+                    }
+                },
+                6: {
+                    1: {
+                        uz: "Axborotni o'lchash birliklari: bit, bayt, KB, MB, GB",
+                        kaa: "Málimlemeni ólshew birlikleri: bit, bayt, KB, MB, GB",
+                        ru: "Единицы измерения информации: бит, байт, КБ, МБ, ГБ",
+                        en: "Information units: bit, byte, KB, MB, GB"
+                    },
+                    2: {
+                        uz: "Matn muharrirlari, jadvallar va taqdimotlar",
+                        kaa: "Tekst redaktorları, keste hám prezentaciyalar",
+                        ru: "Текстовые редакторы, таблицы и презентации",
+                        en: "Word processors, spreadsheets & presentations"
+                    },
+                    3: {
+                        uz: "Algoritm turlari: chiziqli, tarmoqlanuvchi va takrorlanuvchi",
+                        kaa: "Algoritm túrleri: sızıqlıq, tarmaqlanıwshı hám tákirarlanıwshı",
+                        ru: "Типы алгоритмов: линейные, ветвящиеся и циклические",
+                        en: "Algorithm types: linear, branching & loops"
+                    }
+                },
+                7: {
+                    1: {
+                        uz: "Sanoq sistemalari: ikkilik, sakkizlik, o'nlik va o'n oltilik",
+                        kaa: "Esaplaw sistemaları: ekilik, segizlik, onlıq hám on altılıq",
+                        ru: "Системы счисления: двоичная, восьмеричная, десятичная, 16-ричная",
+                        en: "Number systems: binary, octal, decimal & hex"
+                    },
+                    2: {
+                        uz: "Mantiqiy amallar: AND, OR, NOT va rostlik jadvallari",
+                        kaa: "Logikalıq ámeller: AND, OR, NOT hám haqıyqatlıq kesteleri",
+                        ru: "Логические операции: AND, OR, NOT и таблицы истинности",
+                        en: "Logic gates: AND, OR, NOT & truth tables"
+                    },
+                    3: {
+                        uz: "Python asoslari: o'zgaruvchilar, ma'lumot turlari va arifmetika",
+                        kaa: "Python tiykarları: ózgeriwshiler, maǵlıwmat túrleri hám arifmetika",
+                        ru: "Основы Python: переменные, типы данных и арифметика",
+                        en: "Python basics: variables, data types & arithmetic"
+                    }
+                },
+                8: {
+                    1: {
+                        uz: "Shart operatorlari (if/elif/else) va mantiqiy ifodalar",
+                        kaa: "Shárt operatorları (if/elif/else) hám logikalıq ańlatpalar",
+                        ru: "Условные операторы (if/elif/else) и логические выражения",
+                        en: "Conditionals (if/elif/else) & boolean logic"
+                    },
+                    2: {
+                        uz: "Sikllar (for, while), hisoblagich va yig'indi",
+                        kaa: "Cikller (for, while), esaplagısh hám jıyındı",
+                        ru: "Циклы (for, while), счётчики и суммы",
+                        en: "Loops (for, while), counters & accumulators"
+                    },
+                    3: {
+                        uz: "Ro'yxatlar (list), indekslash va satrlar bilan ishlash",
+                        kaa: "Dizimler (list), indekislew hám qatarlar menen islew",
+                        ru: "Списки (list), индексация и работа со строками",
+                        en: "Lists, indexing & string manipulation"
+                    }
+                },
+                9: {
+                    1: {
+                        uz: "Funksiyalar, parametrlar, return va rekursiya",
+                        kaa: "Funkciyalar, parametrler, return hám rekursiya",
+                        ru: "Функции, параметры, return и рекурсия",
+                        en: "Functions, parameters, return & recursion"
+                    },
+                    2: {
+                        uz: "Kompyuter tarmoqlari, IP manzillar, DNS va internet protokollari",
+                        kaa: "Kompyuter tarmaqları, IP mánziller, DNS hám internet protokolları",
+                        ru: "Компьютерные сети, IP-адреса, DNS и протоколы",
+                        en: "Computer networks, IP addresses, DNS & protocols"
+                    },
+                    3: {
+                        uz: "Ma'lumotlar bazasi, SQL so'rovlar va kiberxavfsizlik",
+                        kaa: "Maǵlıwmatlar bazası, SQL sorawlar hám kiberqáwipsizlik",
+                        ru: "Базы данных, SQL-запросы и кибербезопасность",
+                        en: "Databases, SQL queries & cybersecurity"
+                    }
+                },
+                10: {
+                    1: {
+                        uz: "Murakkablik tahlili (Big-O), tartiblash va qidiruv algoritmlari",
+                        kaa: "Quramalıqlıq analizi (Big-O), tártiplew hám izlew algoritmleri",
+                        ru: "Сложность алгоритмов (Big-O), сортировка и поиск",
+                        en: "Complexity (Big-O), sorting & search algorithms"
+                    },
+                    2: {
+                        uz: "Lug'atlar (dict), to'plamlar (set) va fayllar bilan ishlash",
+                        kaa: "Sózdikler (dict), kóplikler (set) hám fayllar menen islew",
+                        ru: "Словари (dict), множества (set) и работа с файлами",
+                        en: "Dictionaries (dict), sets & file handling"
+                    },
+                    3: {
+                        uz: "Veb-asoslar: HTML, CSS, DOM va API tushunchalari",
+                        kaa: "Veb-tiykarlar: HTML, CSS, DOM hám API túsinikleri",
+                        ru: "Веб-основы: HTML, CSS, DOM и понятия API",
+                        en: "Web fundamentals: HTML, CSS, DOM & APIs"
+                    }
+                },
+                11: {
+                    1: {
+                        uz: "Strukturalar: stek, navbat, daraxt va grafiklar",
+                        kaa: "Strukturalar: stek, gezek, terek hám graflar",
+                        ru: "Структуры данных: стек, очередь, деревья и графы",
+                        en: "Data structures: stack, queue, trees & graphs"
+                    },
+                    2: {
+                        uz: "Kriptografiya, xeshlash va raqamli imzo",
+                        kaa: "Kriptografiya, xeshlew hám cifrlıq qol qoyıw",
+                        ru: "Криптография, хеширование и цифровая подпись",
+                        en: "Cryptography, hashing & digital signatures"
+                    },
+                    3: {
+                        uz: "Sun'iy intellekt, mashinali o'qitish va amaliy algoritmlar",
+                        kaa: "Jasandı intellekt, mashinalıq oqıtıw hám ámeliy algoritmler",
+                        ru: "Искусственный интеллект, машинное обучение и алгоритмы",
+                        en: "Artificial intelligence, machine learning & algorithms"
+                    }
+                }
+            }
+        };
+
+        // 4 ta javob variantini aralashtiruvchi yordamchi funksiya
+        function createQuestionObj(promptObj, correctText, distractorsObj, explObj) {
+            const langs = ['uz', 'kaa', 'ru', 'en'];
+            const optionsByLang = {};
+            const allTexts = [correctText, ...distractorsObj];
+
+            // Deterministik tartibda aralashtirish (savol matni uzunligi/kodiga asoslangan)
+            const order = [0, 1, 2, 3];
+            const seed = (promptObj.uz.length * 7 + correctText.length * 13) % 24;
+            const permutations = [
+                [0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2], [1, 0, 2, 3],
+                [1, 2, 3, 0], [1, 3, 0, 2], [2, 0, 1, 3], [2, 1, 3, 0],
+                [2, 3, 0, 1], [3, 0, 1, 2], [3, 1, 2, 0], [3, 2, 0, 1]
+            ];
+            const perm = permutations[seed % permutations.length];
+
+            for (const l of langs) {
+                optionsByLang[l] = perm.map(idx => allTexts[idx]);
+            }
+
+            const correctIndex = perm.indexOf(0);
+
+            return {
+                prompt: promptObj,
+                options: optionsByLang,
+                correctIndex,
+                explanation: explObj
+            };
+        }
+
+        // Matematika savollarini generatsiya qilish (har varaqda 30 ta)
+        function buildMathQuestion(grade, page, idx) {
+            const n = idx + 1;
+            const a = (grade * 3 + page * 5 + n * 2);
+            const b = (grade * 2 + page * 3 + n);
+            const c = (n % 7) + 2;
+
+            if (grade === 5) {
+                if (page === 1) {
+                    const x = a * 2 + b;
+                    const y = c * 4;
+                    const ans = x + y;
+                    return createQuestionObj(
+                        {
+                            uz: `${n}-masala: (${a} × 2 + ${b}) + (${c} × 4) ifodaning qiymatini toping.`,
+                            kaa: `${n}-másele: (${a} × 2 + ${b}) + (${c} × 4) ańlatpanıń mánisin tabıń.`,
+                            ru: `Задача ${n}: Найдите значение выражения (${a} × 2 + ${b}) + (${c} × 4).`,
+                            en: `Problem ${n}: Find the value of (${a} × 2 + ${b}) + (${c} × 4).`
+                        },
+                        `${ans}`,
+                        [`${ans + 5}`, `${ans - 4}`, `${ans + 10}`],
+                        {
+                            uz: `Avval qavslar ichi hisoblanadi: ${a}×2+${b}=${x} va ${c}×4=${y}, keyin qo'shiladi: ${x}+${y}=${ans}.`,
+                            kaa: `Dáslep qaws ishleri esaplanadı: ${a}×2+${b}=${x} hám ${c}×4=${y}, soń qosıladı: ${x}+${y}=${ans}.`,
+                            ru: `Сначала вычисляем в скобках: ${a}×2+${b}=${x} и ${c}×4=${y}, затем складываем: ${x}+${y}=${ans}.`,
+                            en: `First compute inside parentheses: ${a}×2+${b}=${x} and ${c}×4=${y}, then add: ${x}+${y}=${ans}.`
+                        }
+                    );
+                } else if (page === 2) {
+                    const width = c + 3;
+                    const length = width + 4;
+                    const perim = 2 * (width + length);
+                    return createQuestionObj(
+                        {
+                            uz: `${n}-masala: To'g'ri to'rtburchakning eni ${width} sm, bo'yi undan 4 sm uzun. Perimetrini toping.`,
+                            kaa: `${n}-másele: Tuwrı tórtmúyeshliktiń eni ${width} sm, uzınlıǵı onnan 4 sm uzın. Perimetrin tabıń.`,
+                            ru: `Задача ${n}: Ширина прямоугольника ${width} см, длина на 4 см больше. Найдите периметр.`,
+                            en: `Problem ${n}: A rectangle has width ${width} cm and length 4 cm greater. Find its perimeter.`
+                        },
+                        `${perim} sm`,
+                        [`${perim + 6} sm`, `${width * length} sm`, `${perim - 4} sm`],
+                        {
+                            uz: `Bo'yi ${length} sm. P = 2 × (${width} + ${length}) = ${perim} sm.`,
+                            kaa: `Uzınlıǵı ${length} sm. P = 2 × (${width} + ${length}) = ${perim} sm.`,
+                            ru: `Длина равна ${length} см. P = 2 × (${width} + ${length}) = ${perim} см.`,
+                            en: `Length is ${length} cm. P = 2 × (${width} + ${length}) = ${perim} cm.`
+                        }
+                    );
+                } else {
+                    const speed = 40 + (n % 6) * 5;
+                    const time = 2 + (n % 3);
+                    const dist = speed * time;
+                    return createQuestionObj(
+                        {
+                            uz: `${n}-masala: Avtomobil ${speed} km/soat tezlikda ${time} soat yurdi. Qancha masofa bosib o'tgan?`,
+                            kaa: `${n}-másele: Avtomobil ${speed} km/saat tezlikte ${time} saat júrdi. Qansha aralıqtı basıp ótken?`,
+                            ru: `Задача ${n}: Автомобиль ехал ${time} ч со скоростью ${speed} км/ч. Какое расстояние он прошёл?`,
+                            en: `Problem ${n}: A car traveled for ${time} hours at ${speed} km/h. What distance did it cover?`
+                        },
+                        `${dist} km`,
+                        [`${dist + speed} km`, `${speed + time} km`, `${dist - 20} km`],
+                        {
+                            uz: `Masofa S = v × t = ${speed} × ${time} = ${dist} km.`,
+                            kaa: `Aralıq S = v × t = ${speed} × ${time} = ${dist} km.`,
+                            ru: `Расстояние S = v × t = ${speed} × ${time} = ${dist} км.`,
+                            en: `Distance S = v × t = ${speed} × ${time} = ${dist} km.`
+                        }
+                    );
+                }
+            } else if (grade === 6) {
+                const base = (n % 5) * 10 + 20;
+                const pct = 10 + ((n + page) % 4) * 5;
+                const part = (base * pct) / 100;
+                return createQuestionObj(
+                    {
+                        uz: `${n}-masala (6-sinf, ${page}-varaq): ${base} sonining ${pct}% ini toping.`,
+                        kaa: `${n}-másele (6-klass, ${page}-bet): ${base} sanınıń ${pct}% in tabıń.`,
+                        ru: `Задача ${n} (6 класс, лист ${page}): Найдите ${pct}% от числа ${base}.`,
+                        en: `Problem ${n} (Grade 6, Sheet ${page}): Find ${pct}% of ${base}.`
+                    },
+                    `${part}`,
+                    [`${part + 5}`, `${base - part}`, `${part * 2}`],
+                    {
+                        uz: `${base} × ${pct} / 100 = ${part}.`,
+                        kaa: `${base} × ${pct} / 100 = ${part}.`,
+                        ru: `${base} × ${pct} / 100 = ${part}.`,
+                        en: `${base} × ${pct} / 100 = ${part}.`
+                    }
+                );
+            } else if (grade === 7) {
+                const k = (n % 6) + 2;
+                const xVal = (n % 5) + 3;
+                const rhs = k * xVal + b;
+                return createQuestionObj(
+                    {
+                        uz: `${n}-masala (7-sinf, ${page}-varaq): ${k}x + ${b} = ${rhs} tenglamadan x ni toping.`,
+                        kaa: `${n}-másele (7-klass, ${page}-bet): ${k}x + ${b} = ${rhs} teńlemeden x-ti tabıń.`,
+                        ru: `Задача ${n} (7 класс, лист ${page}): Найдите x из уравнения ${k}x + ${b} = ${rhs}.`,
+                        en: `Problem ${n} (Grade 7, Sheet ${page}): Solve for x in ${k}x + ${b} = ${rhs}.`
+                    },
+                    `${xVal}`,
+                    [`${xVal + 1}`, `${xVal - 1}`, `${xVal + 3}`],
+                    {
+                        uz: `${k}x = ${rhs} - ${b} = ${k * xVal}, shuning uchun x = ${xVal}.`,
+                        kaa: `${k}x = ${rhs} - ${b} = ${k * xVal}, sonlıqtan x = ${xVal}.`,
+                        ru: `${k}x = ${rhs} - ${b} = ${k * xVal}, откуда x = ${xVal}.`,
+                        en: `${k}x = ${rhs} - ${b} = ${k * xVal}, so x = ${xVal}.`
+                    }
+                );
+            } else if (grade === 8) {
+                const legA = 3 * ((n % 3) + 1);
+                const legB = 4 * ((n % 3) + 1);
+                const hyp = 5 * ((n % 3) + 1);
+                return createQuestionObj(
+                    {
+                        uz: `${n}-masala (8-sinf, ${page}-varaq): To'g'ri burchakli uchburchak katetlari ${legA} va ${legB}. Gipotenuzasini toping.`,
+                        kaa: `${n}-másele (8-klass, ${page}-bet): Tuwrı múyeshli úshmúyeshliktiń katetleri ${legA} hám ${legB}. Gipotenuzasın tabıń.`,
+                        ru: `Задача ${n} (8 класс, лист ${page}): Катеты прямоугольного треугольника ${legA} и ${legB}. Найдите гипотенузу.`,
+                        en: `Problem ${n} (Grade 8, Sheet ${page}): A right triangle has legs ${legA} and ${legB}. Find the hypotenuse.`
+                    },
+                    `${hyp}`,
+                    [`${hyp + 2}`, `${legA + legB}`, `${hyp - 1}`],
+                    {
+                        uz: `Pifagor teoremasiga ko'ra: c = √(${legA}² + ${legB}²) = ${hyp}.`,
+                        kaa: `Pifagor teoreması boyınsha: c = √(${legA}² + ${legB}²) = ${hyp}.`,
+                        ru: `По теореме Пифагора: c = √(${legA}² + ${legB}²) = ${hyp}.`,
+                        en: `By Pythagorean theorem: c = √(${legA}² + ${legB}²) = ${hyp}.`
+                    }
+                );
+            } else if (grade === 9) {
+                const a1 = (n % 5) + 2;
+                const d = (n % 4) + 2;
+                const kStep = 5;
+                const ak = a1 + (kStep - 1) * d;
+                return createQuestionObj(
+                    {
+                        uz: `${n}-masala (9-sinf, ${page}-varaq): Arifmetik progressiyada a₁ = ${a1} va d = ${d}. a₅ ni toping.`,
+                        kaa: `${n}-másele (9-klass, ${page}-bet): Arifmetikalıq progressiyada a₁ = ${a1} hám d = ${d}. a₅-ti tabıń.`,
+                        ru: `Задача ${n} (9 класс, лист ${page}): В арифметической прогрессии a₁ = ${a1} и d = ${d}. Найдите a₅.`,
+                        en: `Problem ${n} (Grade 9, Sheet ${page}): In an arithmetic sequence, a₁ = ${a1} and d = ${d}. Find a₅.`
+                    },
+                    `${ak}`,
+                    [`${ak + d}`, `${ak - d}`, `${a1 + kStep * d}`],
+                    {
+                        uz: `a₅ = a₁ + 4d = ${a1} + 4×${d} = ${ak}.`,
+                        kaa: `a₅ = a₁ + 4d = ${a1} + 4×${d} = ${ak}.`,
+                        ru: `a₅ = a₁ + 4d = ${a1} + 4×${d} = ${ak}.`,
+                        en: `a₅ = a₁ + 4d = ${a1} + 4×${d} = ${ak}.`
+                    }
+                );
+            } else if (grade === 10) {
+                const base = 2;
+                const expVal = 3 + ((n + page) % 4);
+                const res = Math.pow(base, expVal);
+                return createQuestionObj(
+                    {
+                        uz: `${n}-masala (10-sinf, ${page}-varaq): log₂(${res}) qiymatini toping.`,
+                        kaa: `${n}-másele (10-klass, ${page}-bet): log₂(${res}) mánisin tabıń.`,
+                        ru: `Задача ${n} (10 класс, лист ${page}): Найдите значение log₂(${res}).`,
+                        en: `Problem ${n} (Grade 10, Sheet ${page}): Find the value of log₂(${res}).`
+                    },
+                    `${expVal}`,
+                    [`${expVal + 1}`, `${expVal - 1}`, `${res / 2}`],
+                    {
+                        uz: `Chunki 2^${expVal} = ${res}, shuning uchun log₂(${res}) = ${expVal}.`,
+                        kaa: `Sebebi 2^${expVal} = ${res}, sonlıqtan log₂(${res}) = ${expVal}.`,
+                        ru: `Так как 2^${expVal} = ${res}, то log₂(${res}) = ${expVal}.`,
+                        en: `Since 2^${expVal} = ${res}, log₂(${res}) = ${expVal}.`
+                    }
+                );
+            } else {
+                const coeff = (n % 5) + 2;
+                const pow = (n % 3) + 2;
+                const x0 = 2;
+                const derivAtX0 = coeff * pow * Math.pow(x0, pow - 1);
+                return createQuestionObj(
+                    {
+                        uz: `${n}-masala (11-sinf, ${page}-varaq): f(x) = ${coeff}x^${pow} funksiyaning x = ${x0} nuqtadagi hosilasini toping.`,
+                        kaa: `${n}-másele (11-klass, ${page}-bet): f(x) = ${coeff}x^${pow} funkciyasınıń x = ${x0} noqatındaǵı tuwındısın tabıń.`,
+                        ru: `Задача ${n} (11 класс, лист ${page}): Найдите производную f(x) = ${coeff}x^${pow} в точке x = ${x0}.`,
+                        en: `Problem ${n} (Grade 11, Sheet ${page}): Find the derivative of f(x) = ${coeff}x^${pow} at x = ${x0}.`
+                    },
+                    `${derivAtX0}`,
+                    [`${derivAtX0 + coeff}`, `${derivAtX0 / 2}`, `${coeff * pow}`],
+                    {
+                        uz: `f'(x) = ${coeff * pow}x^${pow - 1}. x = ${x0} da f'(${x0}) = ${derivAtX0}.`,
+                        kaa: `f'(x) = ${coeff * pow}x^${pow - 1}. x = ${x0} ta f'(${x0}) = ${derivAtX0}.`,
+                        ru: `f'(x) = ${coeff * pow}x^${pow - 1}. При x = ${x0} f'(${x0}) = ${derivAtX0}.`,
+                        en: `f'(x) = ${coeff * pow}x^${pow - 1}. At x = ${x0}, f'(${x0}) = ${derivAtX0}.`
+                    }
+                );
+            }
+        }
+
+        // Informatika savollarini generatsiya qilish (har varaqda 30 ta)
+        function buildCsQuestion(grade, page, idx) {
+            const n = idx + 1;
+
+            if (grade === 5 || grade === 6) {
+                const kb = (n % 8) + 2;
+                const bytes = kb * 1024;
+                return createQuestionObj(
+                    {
+                        uz: `${n}-savol (${grade}-sinf, ${page}-varaq): ${kb} KB hajm necha baytga teng? (1 KB = 1024 bayt)`,
+                        kaa: `${n}-soraw (${grade}-klass, ${page}-bet): ${kb} KB kólem neshe baytqa teń? (1 KB = 1024 bayt)`,
+                        ru: `Вопрос ${n} (${grade} класс, лист ${page}): Сколько байт в ${kb} КБ? (1 КБ = 1024 байта)`,
+                        en: `Question ${n} (Grade ${grade}, Sheet ${page}): How many bytes are in ${kb} KB? (1 KB = 1024 bytes)`
+                    },
+                    `${bytes} bayt`,
+                    [`${kb * 1000} bayt`, `${bytes * 8} bayt`, `${kb * 512} bayt`],
+                    {
+                        uz: `${kb} × 1024 = ${bytes} bayt.`,
+                        kaa: `${kb} × 1024 = ${bytes} bayt.`,
+                        ru: `${kb} × 1024 = ${bytes} байт.`,
+                        en: `${kb} × 1024 = ${bytes} bytes.`
+                    }
+                );
+            } else if (grade === 7) {
+                const decVal = 4 + ((n + page) % 12);
+                const binVal = decVal.toString(2);
+                return createQuestionObj(
+                    {
+                        uz: `${n}-savol (7-sinf, ${page}-varaq): O'nlik ${decVal} soni ikkilik sanoq sistemasida qanday yoziladi?`,
+                        kaa: `${n}-soraw (7-klass, ${page}-bet): Onlıq ${decVal} sanı ekilik esaplaw sistemadasında qalay jazıladı?`,
+                        ru: `Вопрос ${n} (7 класс, лист ${page}): Как записывается десятичное число ${decVal} в двоичной системе?`,
+                        en: `Question ${n} (Grade 7, Sheet ${page}): How is decimal ${decVal} written in binary?`
+                    },
+                    `${binVal}₂`,
+                    [`${(decVal + 1).toString(2)}₂`, `${(decVal + 2).toString(2)}₂`, `${decVal}₂`],
+                    {
+                        uz: `${decVal}₁₀ = ${binVal}₂.`,
+                        kaa: `${decVal}₁₀ = ${binVal}₂.`,
+                        ru: `${decVal}₁₀ = ${binVal}₂.`,
+                        en: `${decVal}₁₀ = ${binVal}₂.`
+                    }
+                );
+            } else if (grade === 8) {
+                const start = 1;
+                const end = 5 + (n % 5);
+                const sum = ((start + end) * end) / 2;
+                return createQuestionObj(
+                    {
+                        uz: `${n}-savol (8-sinf, ${page}-varaq): Python'da yig'indi = sum(range(1, ${end + 1})) bajarilsa, yig'indi nechaga teng bo'ladi?`,
+                        kaa: `${n}-soraw (8-klass, ${page}-bet): Python-da jıyındı = sum(range(1, ${end + 1})) orınlansa, jıyındı neshege teń boladı?`,
+                        ru: `Вопрос ${n} (8 класс, лист ${page}): Чему равна сумма после sum(range(1, ${end + 1})) в Python?`,
+                        en: `Question ${n} (Grade 8, Sheet ${page}): What is sum after sum(range(1, ${end + 1})) in Python?`
+                    },
+                    `${sum}`,
+                    [`${sum + end}`, `${sum - 1}`, `${end * end}`],
+                    {
+                        uz: `1 dan ${end} gacha sonlar yig'indisi ${end}×(${end}+1)/2 = ${sum}.`,
+                        kaa: `1-den ${end}-ge shekemgi sanlar jıyındısı ${end}×(${end}+1)/2 = ${sum}.`,
+                        ru: `Сумма чисел от 1 до ${end} равна ${end}×(${end}+1)/2 = ${sum}.`,
+                        en: `Sum of integers from 1 to ${end} is ${end}×(${end}+1)/2 = ${sum}.`
+                    }
+                );
+            } else if (grade === 9) {
+                const ports = [
+                    { p: 80, proto: 'HTTP' },
+                    { p: 443, proto: 'HTTPS' },
+                    { p: 22, proto: 'SSH' },
+                    { p: 53, proto: 'DNS' }
+                ];
+                const item = ports[n % ports.length];
+                return createQuestionObj(
+                    {
+                        uz: `${n}-savol (9-sinf, ${page}-varaq): Standart ${item.p}-port qaysi tarmoq protokoli bilan bog'liq?`,
+                        kaa: `${n}-soraw (9-klass, ${page}-bet): Standart ${item.p}-port qaysı tarmaq protokolı menen baylanıslı?`,
+                        ru: `Вопрос ${n} (9 класс, лист ${page}): С каким сетевым протоколом связан стандартный порт ${item.p}?`,
+                        en: `Question ${n} (Grade 9, Sheet ${page}): Which network protocol is associated with standard port ${item.p}?`
+                    },
+                    `${item.proto}`,
+                    ports.filter(x => x.proto !== item.proto).map(x => x.proto),
+                    {
+                        uz: `${item.p}-port odatda ${item.proto} protokoli uchun ishlatiladi.`,
+                        kaa: `${item.p}-port ádette ${item.proto} protokolı ushın qollanıladı.`,
+                        ru: `Порт ${item.p} обычно используется для протокола ${item.proto}.`,
+                        en: `Port ${item.p} is commonly used by ${item.proto}.`
+                    }
+                );
+            } else if (grade === 10) {
+                const arrSize = 1024 * ((n % 4) + 1);
+                const steps = Math.round(Math.log2(arrSize));
+                return createQuestionObj(
+                    {
+                        uz: `${n}-savol (10-sinf, ${page}-varaq): Saralangan ${arrSize} ta elementli massivda binar qidiruv eng ko'pi bilan necha qadamda ishlaydi?`,
+                        kaa: `${n}-soraw (10-klass, ${page}-bet): Tártiplengen ${arrSize} elementli massivte binar izlew eń kóbinese neshe qádemde isleydi?`,
+                        ru: `Вопрос ${n} (10 класс, лист ${page}): За сколько шагов максимум работает бинарный поиск в массиве из ${arrSize} элементов?`,
+                        en: `Question ${n} (Grade 10, Sheet ${page}): At most how many steps does binary search take on ${arrSize} sorted items?`
+                    },
+                    `${steps}`,
+                    [`${steps + 2}`, `${arrSize / 2}`, `${steps - 1}`],
+                    {
+                        uz: `log₂(${arrSize}) = ${steps} qadam.`,
+                        kaa: `log₂(${arrSize}) = ${steps} qádem.`,
+                        ru: `log₂(${arrSize}) = ${steps} шагов.`,
+                        en: `log₂(${arrSize}) = ${steps} steps.`
+                    }
+                );
+            } else {
+                const concepts = [
+                    {
+                        uz: "Overfitting (ortiqcha moslashish) nima?",
+                        kaa: "Overfitting (artıqsha sáykeslesiw) ne?",
+                        ru: "Что такое переобучение (overfitting)?",
+                        en: "What is overfitting in machine learning?"
+                    },
+                    {
+                        ans: {
+                            uz: "Modelning o'quv ma'lumotlarini yodlab, yangi ma'lumotlarda yomon ishlashi",
+                            kaa: "Modeldiń oqıw maǵlıwmatların yadlap, jańa maǵlıwmatlarda jaman isleniwi",
+                            ru: "Модель запоминает обучающие данные и плохо работает на новых",
+                            en: "Model memorizes training data and generalizes poorly to unseen data"
+                        },
+                        d: [
+                            {
+                                uz: "Internet tezligining oshishi",
+                                kaa: "Internet tezliginiń artıwı",
+                                ru: "Увеличение скорости интернета",
+                                en: "Increase in internet speed"
+                            },
+                            {
+                                uz: "Qattiq diskni formatlash",
+                                kaa: "Qattı diskti formatlaw",
+                                ru: "Форматирование жёсткого диска",
+                                en: "Formatting a hard drive"
+                            },
+                            {
+                                uz: "Klaviatura yorliqlarini o'chirish",
+                                kaa: "Klaviatura qısqartpaların óshiriw",
+                                ru: "Отключение горячих клавиш",
+                                en: "Disabling keyboard shortcuts"
+                            }
+                        ]
+                    }
+                ];
+                const qText = concepts[0];
+                const ansItem = concepts[1];
+                const l = state.lang;
+                return createQuestionObj(
+                    {
+                        uz: `${n}-savol (11-sinf, ${page}-varaq): ${qText.uz}`,
+                        kaa: `${n}-soraw (11-klass, ${page}-bet): ${qText.kaa}`,
+                        ru: `Вопрос ${n} (11 класс, лист ${page}): ${qText.ru}`,
+                        en: `Question ${n} (Grade 11, Sheet ${page}): ${qText.en}`
+                    },
+                    ansItem.ans[l],
+                    ansItem.d.map(item => item[l]),
+                    {
+                        uz: "Overfitting yuz berganda model faqat o'quv misollariga moslashib, yangi holatlarda xato qiladi.",
+                        kaa: "Overfitting júz bergende model tek ǵana oqıw mısallarına sáykeslesip, jańa jaǵdaylarda qáte isleydi.",
+                        ru: "При переобучении модель подстраивается под обучающую выборку и ошибается на новых данных.",
+                        en: "Overfitting happens when a model fits training noise and fails on unseen data."
+                    }
+                );
+            }
+        }
+
+        function getQuestion(subject, grade, page, idx) {
+            return subject === 'math'
+                ? buildMathQuestion(grade, page, idx)
+                : buildCsQuestion(grade, page, idx);
+        }
+
+        // Boshqaruv funksiyalari
+        function setSubject(subj) {
+            state.subject = subj;
+            renderAll();
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            document.documentElement.lang = lang === 'kaa' ? 'kk' : lang;
+            renderAll();
+        }
+
+        function setGrade(grade) {
+            state.grade = grade;
+            renderAll();
+        }
+
+        function setPage(page) {
+            state.page = page;
+            renderAll();
+        }
+
+        function goToPrevPage() {
+            if (state.page > 1) {
+                state.page--;
+                renderAll();
+            }
+        }
+
+        function goToNextPage() {
+            if (state.page < PAGES.length) {
+                state.page++;
+                renderAll();
+            }
+        }
+
+        function selectOption(qIndex, optIndex) {
+            const q = getQuestion(state.subject, state.grade, state.page, qIndex);
+            const isCorrect = optIndex === q.correctIndex;
+            const key = `${state.subject}_${state.grade}_${state.page}_${qIndex}`;
+
+            state.answers[key] = {
+                selected: optIndex,
+                isCorrect
+            };
+
+            renderQuestions();
+            updateStats();
+        }
+
+        function resetCurrentPage() {
+            const t = uiText[state.lang];
+            for (let i = 0; i < QUESTIONS_PER_PAGE; i++) {
+                const key = `${state.subject}_${state.grade}_${state.page}_${i}`;
+                delete state.answers[key];
+            }
+            const sheetKey = `${state.subject}_${state.grade}_${state.page}`;
+            delete state.certShownForSheet[sheetKey];
+            renderQuestions();
+            updateStats();
+            showToast('🔄', t.resetToast);
+        }
+
+        function showToast(icon, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // UI chizish funksiyalari
+        function renderHeaderAndPanels() {
+            const t = uiText[state.lang];
+
+            document.getElementById('header-badge').textContent = t.badge;
+            document.getElementById('creator-label').textContent = t.creatorLabel;
+            document.getElementById('grade-panel-label').textContent = t.gradePanelLabel;
+            document.getElementById('cert-rule-mini').textContent = t.certRuleMini;
+
+            // Fan tugmalari
+            const mathBtn = document.getElementById('subj-math-btn');
+            const csBtn = document.getElementById('subj-cs-btn');
+            mathBtn.textContent = `📐 ${t.math}`;
+            csBtn.textContent = `💻 ${t.cs}`;
+
+            if (state.subject === 'math') {
+                mathBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow transition cursor-pointer';
+                csBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+            } else {
+                csBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow transition cursor-pointer';
+                mathBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+            }
+
+            // Til tugmalari
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang') === state.lang;
+                btn.className = isActive
+                    ? 'lang-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 cursor-pointer'
+                    : 'lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
+            });
+
+            // Sinf tugmalari
+            const gradeContainer = document.getElementById('grade-buttons');
+            gradeContainer.innerHTML = '';
+            GRADES.forEach(g => {
+                const btn = document.createElement('button');
+                const active = state.grade === g;
+                btn.textContent = `${g}${t.gradeSuffix}`;
+                btn.onclick = () => setGrade(g);
+                btn.className = active
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-xs shrink-0 cursor-pointer'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer';
+                gradeContainer.appendChild(btn);
+            });
+
+            // Varaq tugmalari
+            const pageContainer = document.getElementById('page-buttons');
+            pageContainer.innerHTML = '';
+            PAGES.forEach(p => {
+                const btn = document.createElement('button');
+                const active = state.page === p;
+                btn.textContent = t.pageLabel(p);
+                btn.onclick = () => setPage(p);
+                btn.className = active
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs cursor-pointer'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer';
+                pageContainer.appendChild(btn);
+            });
+
+            // Mavzu banneri
+            const subjName = state.subject === 'math' ? t.math : t.cs;
+            const topicObj = topicTitles[state.subject][state.grade][state.page];
+            document.getElementById('topic-kicker').textContent = t.topicKicker(state.grade, subjName, state.page);
+            document.getElementById('topic-title').textContent = topicObj[state.lang];
+            document.getElementById('topic-desc').textContent = t.topicDesc;
+
+            // Pastki navigatsiya
+            document.getElementById('prev-page-btn').textContent = t.prevPage;
+            document.getElementById('next-page-btn').textContent = t.nextPage;
+            document.getElementById('prev-page-btn').disabled = state.page === 1;
+            document.getElementById('next-page-btn').disabled = state.page === PAGES.length;
+            document.getElementById('page-indicator-text').textContent = t.pageIndicator(state.page);
+        }
+
+        function renderQuestions() {
+            const t = uiText[state.lang];
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            for (let i = 0; i < QUESTIONS_PER_PAGE; i++) {
+                const q = getQuestion(state.subject, state.grade, state.page, i);
+                const key = `${state.subject}_${state.grade}_${state.page}_${i}`;
+                const saved = state.answers[key];
+                const opts = q.options[state.lang];
+
+                const card = document.createElement('article');
+                card.className = 'bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3 fade-in';
+
+                const topRow = document.createElement('div');
+                topRow.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                            ${t.qPrefix} #${i + 1}
+                        </span>
+                        ${saved
+                            ? `<span class="text-xs font-bold px-2.5 py-1 rounded-lg ${saved.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${saved.isCorrect ? '✓ ' + t.correctBadge : '✕ ' + t.wrongBadge}
+                               </span>`
+                            : ''
+                        }
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                        ${q.prompt[state.lang]}
+                    </p>
+                `;
+
+                const optsGrid = document.createElement('div');
+                optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2';
+
+                opts.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    const letters = ['A', 'B', 'C', 'D'];
+                    let btnStyle = 'border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+
+                    if (saved) {
+                        if (optIdx === q.correctIndex) {
+                            btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                        } else if (optIdx === saved.selected && !saved.isCorrect) {
+                            btnStyle = 'border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                        } else {
+                            btnStyle = 'border-slate-200 bg-slate-50 text-slate-500 opacity-75';
+                        }
+                    }
+
+                    btn.className = `w-full text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${btnStyle}`;
+                    btn.innerHTML = `
+                        <span class="w-6 h-6 rounded-lg bg-white border border-current/20 flex items-center justify-center text-xs font-extrabold shrink-0">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="break-words">${optText}</span>
+                    `;
+                    btn.onclick = () => selectOption(i, optIdx);
+                    optsGrid.appendChild(btn);
+                });
+
+                card.appendChild(topRow);
+                card.appendChild(optsGrid);
+
+                if (saved) {
+                    const explBox = document.createElement('div');
+                    explBox.className = 'mt-2 pt-3 border-t border-slate-100 text-xs text-slate-600 bg-slate-50/80 rounded-xl p-3';
+                    explBox.innerHTML = `<strong class="text-slate-800">${t.solutionPrefix}</strong> ${q.explanation[state.lang]}`;
+                    card.appendChild(explBox);
+                }
+
+                container.appendChild(card);
+            }
+        }
+
+        function updateStats() {
+            const t = uiText[state.lang];
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            for (let i = 0; i < QUESTIONS_PER_PAGE; i++) {
+                const key = `${state.subject}_${state.grade}_${state.page}_${i}`;
+                const item = state.answers[key];
+                if (item) {
+                    answeredCount++;
+                    if (item.isCorrect) correctCount++;
+                }
+            }
+
+            const pct = Math.round((answeredCount / QUESTIONS_PER_PAGE) * 100);
+            const accuracyPct = Math.round((correctCount / QUESTIONS_PER_PAGE) * 100);
+            const isQualified = accuracyPct >= 85;
+            const sheetKey = `${state.subject}_${state.grade}_${state.page}`;
+
+            document.getElementById('stat-score-label').textContent = t.scoreLabel;
+            document.getElementById('stat-progress-label').textContent = t.progressLabel;
+            document.getElementById('reset-page-btn').textContent = t.resetBtn;
+            document.getElementById('bar-label').textContent = t.barLabel;
+
+            document.getElementById('stat-score').textContent = `${correctCount} / ${QUESTIONS_PER_PAGE} (${accuracyPct}%)`;
+            document.getElementById('stat-progress').textContent = `${pct}%`;
+            document.getElementById('bar-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+            const certBtn = document.getElementById('cert-open-btn');
+            if (isQualified) {
+                certBtn.textContent = t.certBtn;
+                certBtn.classList.remove('hidden');
+                if (!state.certShownForSheet[sheetKey]) {
+                    state.certShownForSheet[sheetKey] = true;
+                    showToast('🏅', t.certUnlockedToast);
+                    openCertificateModal();
+                }
+            } else {
+                certBtn.classList.add('hidden');
+            }
+        }
+
+        function openCertificateModal() {
+            updateCertificatePreview();
+            document.getElementById('cert-modal').classList.remove('hidden');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        function updateCertificatePreview() {
+            const t = uiText[state.lang];
+            let correctCount = 0;
+            for (let i = 0; i < QUESTIONS_PER_PAGE; i++) {
+                const key = `${state.subject}_${state.grade}_${state.page}_${i}`;
+                if (state.answers[key] && state.answers[key].isCorrect) {
+                    correctCount++;
+                }
+            }
+            const accuracyPct = Math.round((correctCount / QUESTIONS_PER_PAGE) * 100);
+            const subjLabel = state.subject === 'math' ? t.math : t.cs;
+
+            const inputEl = document.getElementById('cert-student-name');
+            inputEl.placeholder = t.certNamePlaceholder;
+            if (state.studentName && !inputEl.value) {
+                inputEl.value = state.studentName;
+            } else {
+                state.studentName = inputEl.value.trim();
+            }
+
+            document.getElementById('cert-modal-title').textContent = t.certModalTitle;
+            document.getElementById('cert-print-btn').textContent = t.certPrintBtn;
+            document.getElementById('cert-heading').textContent = t.certHeading;
+            document.getElementById('cert-awarded-to').textContent = t.certAwardedTo;
+            document.getElementById('cert-name-display').textContent = state.studentName || t.certDefaultName;
+            document.getElementById('cert-body-text').textContent =
+                t.certBody(subjLabel, state.grade, state.page, accuracyPct, correctCount, QUESTIONS_PER_PAGE);
+            document.getElementById('cert-score-badge').textContent =
+                t.certScoreBadge(correctCount, QUESTIONS_PER_PAGE, accuracyPct);
+        }
+
+        function renderAll() {
+            renderHeaderAndPanels();
+            renderQuestions();
+            updateStats();
+            if (!document.getElementById('cert-modal').classList.contains('hidden')) {
+                updateCertificatePreview();
+            }
+        }
+
+        // Boshlang'ich ishga tushirish
+        renderAll();
+    </script>
+</body>
+</html>
